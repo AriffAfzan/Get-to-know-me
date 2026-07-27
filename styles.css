@@ -1,0 +1,3 @@
+/* Compatibility stylesheet for hosting setups or older links.
+   The production page uses css/style.css as requested. */
+@import url("css/style.css");
