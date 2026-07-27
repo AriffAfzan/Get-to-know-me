@@ -3,14 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Let's Get to Know Me — premium cyber portfolio for Ariff Afzan, IT student and future software engineer." />
   <meta name="description" content="Let's Get to Know Me personal website for Ariff Afzan Biw Arshad." />
   <title>Let's Get to Know Me | Ariff Afzan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <div class="loader" aria-label="Loading portfolio"><span>A</span><p>Initializing profile...</p></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="top">
+    <a class="brand magnetic" href="#home" aria-label="Go to home section"><span>AF</span><strong>Ariff<span>.</span>OS</strong></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
   <div class="scanlines" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Go to home">
@@ -19,15 +28,20 @@
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle menu">☰</button>
     <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#interests">Interests</a>
-      <a href="#skills">Skills</a>
-      <a href="#goals">Goals</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#interests">Interests</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#goals">Goals</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main>
+    <section class="hero section" id="home">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy reveal fade-left">
+        <p class="signal"><span id="greeting">Welcome</span> • Web Deployment Challenge</p>
+        <p class="intro">Hi, I'm</p>
+        <h1>Ariff Afzan</h1>
+        <p class="typing" aria-label="IT Student, Web Developer, Future Software Engineer"><span id="typing-text"></span><span class="caret">|</span></p>
+        <p class="hero-text">A Kolej Vokasional Kuala Selangor Information Technology student crafting fast, responsive and futuristic web experiences with clean code.</p>
+        <div class="hero-actions"><a class="btn primary magnetic" href="#about">Explore</a><a class="btn ghost magnetic" href="#contact">Contact Me</a></div>
     <section id="home" class="hero section-pad">
       <div class="hero-copy reveal">
         <p class="eyebrow">60-Minute Web Deployment Challenge</p>
@@ -38,15 +52,23 @@
           <a class="btn ghost" href="#contact">Say hello</a>
         </div>
       </div>
-      <div class="hero-card reveal" aria-label="Stylized profile visual">
-        <div class="profile-orbit"></div>
-        <div class="profile-avatar">⚡</div>
-        <div class="status-pill">ONLINE • READY</div>
-        <div class="mini-card top">Focus: Web Design</div>
-        <div class="mini-card bottom">Mode: Creative</div>
+      <div class="hero-visual reveal zoom">
+        <div class="avatar-frame"><div class="avatar-core">A</div><span class="ring ring-one"></span><span class="ring ring-two"></span></div>
+        <div class="hud-card hud-one"><small>STATUS</small><strong>READY</strong></div>
+        <div class="hud-card hud-two"><small>ROLE</small><strong>WEB DEV</strong></div>
+        <div class="hud-card hud-three"><small>STACK</small><strong>HTML CSS JS</strong></div>
       </div>
     </section>
 
+    <section class="section about" id="about">
+      <div class="section-heading reveal fade-up"><p class="signal">About Me</p><h2>Built with curiosity, focus and a tactical mindset.</h2></div>
+      <div class="about-layout">
+        <div class="portrait-card reveal fade-left"><img src="images/web-development.svg" alt="Original cyber green abstract portrait-style visual" /><div class="portrait-badge">KV Kuala Selangor • IT</div></div>
+        <div class="glass-panel reveal fade-right">
+          <p>Hello! I'm <strong>Ariff Afzan</strong>, a student from Kolej Vokasional Kuala Selangor studying Information Technology. I enjoy web development, software engineering, UI/UX design, and learning new technologies.</p>
+          <p>I am passionate about coding, always learning, enjoy solving problems, interested in AI, and love building web applications that are functional, visually appealing, and deployment-ready.</p>
+          <div class="stats" aria-label="Portfolio counters"><div><strong data-count="6">0</strong><span>Interests</span></div><div><strong data-count="7">0</strong><span>Skills</span></div><div><strong data-count="3">0</strong><span>Projects</span></div></div>
+        </div>
     <section id="about" class="section-pad split-section">
       <div class="section-title reveal">
         <p class="eyebrow">About Me</p>
@@ -63,83 +85,66 @@
       </div>
     </section>
 
-    <section id="interests" class="section-pad">
-      <div class="center-title reveal">
-        <p class="eyebrow">My Interests / Hobbies</p>
-        <h2>Things that keep me motivated</h2>
-      </div>
-      <div class="visual-grid">
-        <article class="visual-card reveal">
-          <div class="icon">🎮</div>
-          <h3>Gaming</h3>
-          <p>I like games with style, strategy, and strong characters.</p>
-        </article>
-        <article class="visual-card reveal">
-          <div class="icon">💻</div>
-          <h3>Coding</h3>
-          <p>Building small projects helps me understand how ideas become real.</p>
-        </article>
-        <article class="visual-card reveal">
-          <div class="icon">🎧</div>
-          <h3>Music</h3>
-          <p>Music helps me focus, relax, and stay creative.</p>
-        </article>
-        <article class="visual-card reveal">
-          <div class="icon">📸</div>
-          <h3>Visuals</h3>
-          <p>I enjoy cool layouts, posters, UI design, and digital aesthetics.</p>
-        </article>
-        <article class="visual-card reveal">
-          <div class="icon">🚀</div>
-          <h3>Technology</h3>
-          <p>I am excited by new tools that make learning and creating faster.</p>
-        </article>
+    <section class="section" id="interests">
+      <div class="section-heading centered reveal fade-up"><p class="signal">My Interests</p><h2>Energy sources that keep me creating.</h2></div>
+      <div class="card-grid interests-grid">
+        <article class="tilt-card reveal fade-up"><span>💻</span><h3>Web Development</h3><p>Turning ideas into responsive pages and useful applications.</p></article>
+        <article class="tilt-card reveal fade-up"><span>🤖</span><h3>Artificial Intelligence</h3><p>Exploring smart tools that make learning and building faster.</p></article>
+        <article class="tilt-card reveal fade-up"><span>🎮</span><h3>Gaming</h3><p>Inspired by tactical interfaces, strategy, and clean game UI.</p></article>
+        <article class="tilt-card reveal fade-up"><span>🎵</span><h3>Music</h3><p>Using rhythm to focus, relax, and stay creative.</p></article>
+        <article class="tilt-card reveal fade-up"><span>🐱</span><h3>Cats</h3><p>Calm companions and a reminder to stay curious.</p></article>
+        <article class="tilt-card reveal fade-up"><span>🌐</span><h3>Technology</h3><p>Learning the systems that connect people and ideas.</p></article>
       </div>
     </section>
 
-    <section id="skills" class="section-pad skills-section">
-      <div class="center-title reveal">
-        <p class="eyebrow">My Skills</p>
-        <h2>Currently learning and improving</h2>
-      </div>
-      <div class="skills-list reveal">
-        <div class="skill"><span>HTML Structure</span><strong>85%</strong><div><i style="width:85%"></i></div></div>
-        <div class="skill"><span>CSS Styling</span><strong>80%</strong><div><i style="width:80%"></i></div></div>
-        <div class="skill"><span>Responsive Layout</span><strong>75%</strong><div><i style="width:75%"></i></div></div>
-        <div class="skill"><span>JavaScript Basics</span><strong>65%</strong><div><i style="width:65%"></i></div></div>
-      </div>
-    </section>
-
-    <section id="goals" class="section-pad split-section">
-      <div class="section-title reveal">
-        <p class="eyebrow">My Goals / Dream</p>
-        <h2>Build skills that open real opportunities.</h2>
-      </div>
-      <div class="timeline reveal">
-        <div><span>01</span><p>Become more confident in HTML, CSS, JavaScript, and deployment.</p></div>
-        <div><span>02</span><p>Create a portfolio with projects that look polished and useful.</p></div>
-        <div><span>03</span><p>Use technology to solve problems and help people in the future.</p></div>
+    <section class="section skills" id="skills">
+      <div class="section-heading centered reveal fade-up"><p class="signal">My Skills</p><h2>Progress bars calibrated for mission growth.</h2></div>
+      <div class="skills-panel reveal fade-up">
+        <div class="skill" data-level="95"><span>HTML</span><strong>95%</strong><div><i></i></div></div>
+        <div class="skill" data-level="92"><span>CSS</span><strong>92%</strong><div><i></i></div></div>
+        <div class="skill" data-level="85"><span>JavaScript</span><strong>85%</strong><div><i></i></div></div>
+        <div class="skill" data-level="80"><span>PHP</span><strong>80%</strong><div><i></i></div></div>
+        <div class="skill" data-level="80"><span>MySQL</span><strong>80%</strong><div><i></i></div></div>
+        <div class="skill" data-level="70"><span>Python</span><strong>70%</strong><div><i></i></div></div>
+        <div class="skill" data-level="75"><span>UI/UX Design</span><strong>75%</strong><div><i></i></div></div>
       </div>
     </section>
 
-    <section id="contact" class="section-pad contact-section">
-      <div class="contact-card reveal">
-        <p class="eyebrow">Contact / Social</p>
-        <h2>Let’s connect</h2>
-        <p>Dummy contact details for the challenge:</p>
-        <div class="contact-links">
-          <a href="mailto:ariff@example.com">ariff@example.com</a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
-          <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
-        </div>
+    <section class="section" id="projects">
+      <div class="section-heading centered reveal fade-up"><p class="signal">Projects</p><h2>Prototype missions in my portfolio.</h2></div>
+      <div class="project-grid">
+        <article class="project-card reveal fade-up"><img src="images/tech-grid.svg" alt="Abstract finance dashboard interface" /><div><p>Finance Tracker</p><h3>Budget Buddy</h3><span>A finance tracker for managing expenses and savings.</span></div></article>
+        <article class="project-card reveal fade-up"><img src="images/ai-lab.svg" alt="Abstract AI learning platform interface" /><div><p>E-Learning</p><h3>Mandarin Vocational E-Learning System (M-VELS)</h3><span>A learning platform with quizzes and progress tracking.</span></div></article>
+        <article class="project-card reveal fade-up"><img src="images/web-development.svg" alt="Abstract responsive website interface" /><div><p>Web Design</p><h3>Portfolio Website</h3><span>Responsive personal website showcasing skills and projects.</span></div></article>
       </div>
+    </section>
+
+    <section class="section goals" id="goals">
+      <div class="section-heading reveal fade-left"><p class="signal">Goals</p><h2>Future roadmap</h2></div>
+      <ol class="timeline reveal fade-right"><li>Graduate successfully</li><li>Become a Full Stack Developer</li><li>Master AI technologies</li><li>Build useful applications</li><li>Start my own tech company</li></ol>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-heading centered reveal fade-up"><p class="signal">Gallery</p><h2>Six original visual placeholders for the competition.</h2></div>
+      <div class="masonry">
+        <button class="gallery-item reveal zoom" data-src="images/web-development.svg"><img src="images/web-development.svg" alt="Cyber web development visual" /></button>
+        <button class="gallery-item tall reveal zoom" data-src="images/ai-lab.svg"><img src="images/ai-lab.svg" alt="Artificial intelligence lab visual" /></button>
+        <button class="gallery-item reveal zoom" data-src="images/gaming-setup.svg"><img src="images/gaming-setup.svg" alt="Gaming setup cyber visual" /></button>
+        <button class="gallery-item reveal zoom" data-src="images/music-zone.svg"><img src="images/music-zone.svg" alt="Music inspired neon visual" /></button>
+        <button class="gallery-item wide reveal zoom" data-src="images/cats.svg"><img src="images/cats.svg" alt="Cats themed cyber visual" /></button>
+        <button class="gallery-item reveal zoom" data-src="images/tech-grid.svg"><img src="images/tech-grid.svg" alt="Technology grid visual" /></button>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="contact-card reveal zoom"><p class="signal">Contact</p><h2>Ready to connect?</h2><p>Dummy details for safe judging and live deployment testing.</p><div class="contact-links"><a class="magnetic" href="mailto:afzan@example.com">✉ Email</a><a class="magnetic" href="https://github.com/" target="_blank" rel="noreferrer">⌘ GitHub</a><a class="magnetic" href="https://instagram.com/" target="_blank" rel="noreferrer">◎ Instagram</a><a class="magnetic" href="https://linkedin.com/" target="_blank" rel="noreferrer">in LinkedIn</a></div></div>
     </section>
   </main>
 
-  <footer>
-    <p>Designed for <strong>Let's Get to Know Me</strong> • Ariff Afzan Biw Arshad</p>
-  </footer>
-
-  <script src="script.js"></script>
+  <footer><p>Made with <span aria-label="love">❤️</span> by Ariff Afzan • <span id="year"></span></p></footer>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview"><button type="button" aria-label="Close preview">×</button><img src="" alt="Expanded gallery visual" /></div>
+  <div class="mission" aria-live="polite">MISSION UNLOCKED</div>
+  <script src="js/script.js"></script>
 </body>
 </html>
