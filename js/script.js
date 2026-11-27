@@ -72,7 +72,7 @@ if ("IntersectionObserver" in window && navigationSections.length > 0) {
 }
 
 const revealItems = document.querySelectorAll(
-  ".section-heading, .interest-panel, .skill-group, .project-card, .achievement-card, .contact-layout",
+  ".section-heading, .interest-panel, .education-card, .toolkit-group, .project-card, .achievement-card, .contact-layout",
 );
 
 if ("IntersectionObserver" in window) {
