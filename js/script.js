@@ -1,11 +1,22 @@
+document.documentElement.classList.add("js-enabled");
+
 const menuButton = document.querySelector(".nav-toggle");
 const siteNavigation = document.querySelector(".site-nav");
 
 if (menuButton && siteNavigation) {
+  const mobileViewport = window.matchMedia("(max-width: 46rem)");
+
   const setMenuOpen = (isOpen) => {
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-    siteNavigation.classList.toggle("is-open", isOpen);
+    const shouldOpen = mobileViewport.matches && isOpen;
+    if (!shouldOpen && mobileViewport.matches && siteNavigation.contains(document.activeElement)) {
+      menuButton.focus({ preventScroll: true });
+    }
+    menuButton.setAttribute("aria-expanded", String(shouldOpen));
+    siteNavigation.classList.toggle("is-open", shouldOpen);
+    siteNavigation.toggleAttribute("inert", mobileViewport.matches && !shouldOpen);
   };
+
+  setMenuOpen(false);
 
   menuButton.addEventListener("click", () => {
     const isOpen = menuButton.getAttribute("aria-expanded") === "true";
@@ -24,13 +35,11 @@ if (menuButton && siteNavigation) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.matchMedia("(min-width: 46.01rem)").matches) {
-      setMenuOpen(false);
-    }
+    setMenuOpen(false);
   });
 }
 
-const navigationLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
+const navigationLinks = [...document.querySelectorAll('.site-nav a[href^="#"], .site-brand[href="#home"]')];
 const navigationSections = navigationLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
@@ -56,7 +65,7 @@ if ("IntersectionObserver" in window && navigationSections.length > 0) {
         setCurrentSection(currentEntry.target.id);
       }
     },
-    { rootMargin: "-30% 0px -60% 0px", threshold: 0 },
+    { rootMargin: "-28% 0px -60% 0px", threshold: 0 },
   );
 
   navigationSections.forEach((section) => navigationObserver.observe(section));
@@ -84,4 +93,3 @@ if ("IntersectionObserver" in window) {
     revealObserver.observe(item);
   });
 }
-
