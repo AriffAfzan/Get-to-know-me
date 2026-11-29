@@ -1,0 +1,32 @@
+# Original certificate files must remain in the private archive outside this repository.
+# Only reviewed, redacted copies placed under assets/certificates/public/ may be tracked.
+/assets/certificates/**
+!/assets/certificates/public/
+!/assets/certificates/public/**/
+!/assets/certificates/public/**
+
+# Local secrets and private working folders
+.env
+.env.*
+!.env.example
+/private-assets/
+/certificates-private/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor, operating-system, and temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Keep unused BudgetBuddy originals local; publish only the reviewed screenshot.
+/assets/projects/budgetbuddy/BudgetBuddy-Interfaces*.png
+!/assets/projects/budgetbuddy/BudgetBuddy-Interfaces (4).png

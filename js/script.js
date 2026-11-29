@@ -72,7 +72,7 @@ if ("IntersectionObserver" in window && navigationSections.length > 0) {
 }
 
 const revealItems = document.querySelectorAll(
-  ".section-heading, .interest-panel, .education-card, .toolkit-group, .project-card, .achievement-card, .contact-layout",
+  ".section-heading, .interest-panel, .education-card, .toolkit-featured, .toolkit-group, .beyond-software, .project-card, .certificate-card, .certificate-filters, .contact-layout",
 );
 
 if ("IntersectionObserver" in window) {
@@ -92,4 +92,162 @@ if ("IntersectionObserver" in window) {
     item.classList.add("reveal-pending");
     revealObserver.observe(item);
   });
+}
+
+
+const certificateGallery = document.querySelector("[data-certificate-gallery]");
+
+if (certificateGallery) {
+  const certificateCards = [...certificateGallery.querySelectorAll("[data-certificate-card]")];
+  const filterBar = certificateGallery.querySelector("[data-certificate-filters]");
+  const filterButtons = [...certificateGallery.querySelectorAll("[data-certificate-filter]")];
+  const toggleButton = certificateGallery.querySelector("[data-certificate-toggle]");
+  const resultsText = certificateGallery.querySelector("[data-certificate-results]");
+  const totalDisplay = certificateGallery.closest("section").querySelector("[data-gallery-total]");
+  const dialog = document.querySelector("[data-certificate-dialog]");
+  const dialogImage = dialog.querySelector("[data-dialog-image]");
+  const dialogTitle = dialog.querySelector("[data-dialog-title]");
+  const dialogIssuer = dialog.querySelector("[data-dialog-issuer]");
+  const dialogCategory = dialog.querySelector("[data-dialog-category]");
+  const dialogDate = dialog.querySelector("[data-dialog-date]");
+  const dialogPosition = dialog.querySelector("[data-dialog-position]");
+  const previousButton = dialog.querySelector("[data-dialog-previous]");
+  const nextButton = dialog.querySelector("[data-dialog-next]");
+  const closeButton = dialog.querySelector("[data-dialog-close]");
+  const initialLimit = 6;
+  let activeFilter = "all";
+  let expanded = false;
+  let openIndex = 0;
+  let dialogItems = [];
+  let opener = null;
+
+  const matchingCards = () => certificateCards.filter((card) =>
+    activeFilter === "all" || card.dataset.category === activeFilter,
+  );
+
+  const updateCardVisibility = () => {
+    const matches = matchingCards();
+    const visible = expanded ? matches : matches.slice(0, initialLimit);
+    const visibleSet = new Set(visible);
+
+    certificateCards.forEach((card) => {
+      card.hidden = !visibleSet.has(card);
+    });
+
+    const remainingCount = Math.max(0, matches.length - initialLimit);
+    toggleButton.hidden = matches.length <= initialLimit;
+    toggleButton.textContent = expanded ? "Show Fewer Certificates" : "Show All Certificates";
+    toggleButton.setAttribute("aria-expanded", String(expanded));
+    resultsText.textContent = `Showing ${visible.length} of ${matches.length} ${matches.length === 1 ? "certificate" : "certificates"}`;
+
+    // Preserve a clear accessible label for the collection control.
+    toggleButton.setAttribute(
+      "aria-label",
+      expanded ? "Show fewer certificates" : `Show all ${matches.length} certificates`,
+    );
+  };
+
+  const setFilter = (filter) => {
+    activeFilter = filter;
+    expanded = false;
+    filterButtons.forEach((button) => {
+      const selected = button.dataset.certificateFilter === activeFilter;
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    updateCardVisibility();
+  };
+
+  const categoryCounts = new Map();
+  certificateCards.forEach((card) => {
+    categoryCounts.set(card.dataset.category, (categoryCounts.get(card.dataset.category) || 0) + 1);
+  });
+  totalDisplay.textContent = String(certificateCards.length);
+  certificateGallery.querySelector('[data-filter-count="all"]').textContent = String(certificateCards.length);
+
+  filterButtons.forEach((button) => {
+    if (button.dataset.certificateFilter === "all") {
+      button.querySelector("[data-filter-count]").textContent = String(certificateCards.length);
+      button.addEventListener("click", () => setFilter("all"));
+      return;
+    }
+    const count = categoryCounts.get(button.dataset.certificateFilter) || 0;
+    button.querySelector("[data-filter-count]").textContent = String(count);
+    button.hidden = count === 0;
+    button.addEventListener("click", () => setFilter(button.dataset.certificateFilter));
+  });
+  filterBar.hidden = false;
+  filterButtons[0].setAttribute("aria-pressed", "true");
+
+  toggleButton.addEventListener("click", () => {
+    expanded = !expanded;
+    updateCardVisibility();
+  });
+
+  const renderDialogItem = () => {
+    const card = dialogItems[openIndex];
+    const link = card.querySelector("[data-open-certificate]");
+    const image = card.querySelector("img");
+    const title = card.querySelector("h3").textContent.trim();
+    const issuer = card.querySelector(".certificate-issuer").textContent.trim();
+    const date = card.querySelector(".certificate-date")?.textContent.trim() || "";
+    const category = card.querySelector(".certificate-category").textContent.trim();
+
+    dialogImage.src = link.href;
+    dialogImage.alt = `${title} certificate issued by ${issuer}${date ? `, ${date}` : ""}`;
+    dialogTitle.textContent = title;
+    dialogIssuer.textContent = issuer;
+    dialogCategory.textContent = category;
+    dialogDate.textContent = date;
+    dialogPosition.textContent = `${openIndex + 1} / ${dialogItems.length}`;
+    previousButton.disabled = dialogItems.length < 2;
+    nextButton.disabled = dialogItems.length < 2;
+  };
+
+  const openCertificate = (card, link) => {
+    dialogItems = matchingCards();
+    openIndex = dialogItems.indexOf(card);
+    opener = link;
+    if (openIndex < 0) return;
+    renderDialogItem();
+    document.body.classList.add("certificate-dialog-open");
+    dialog.showModal();
+    closeButton.focus({ preventScroll: true });
+  };
+
+  certificateCards.forEach((card) => {
+    const link = card.querySelector("[data-open-certificate]");
+    link.addEventListener("click", (event) => {
+      if (typeof dialog.showModal !== "function") return;
+      event.preventDefault();
+      openCertificate(card, link);
+    });
+  });
+
+  const moveDialog = (direction) => {
+    if (dialogItems.length < 2) return;
+    openIndex = (openIndex + direction + dialogItems.length) % dialogItems.length;
+    renderDialogItem();
+  };
+
+  previousButton.addEventListener("click", () => moveDialog(-1));
+  nextButton.addEventListener("click", () => moveDialog(1));
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("cancel", () => {
+    document.body.classList.remove("certificate-dialog-open");
+  });
+  dialog.addEventListener("close", () => {
+    document.body.classList.remove("certificate-dialog-open");
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      moveDialog(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      moveDialog(1);
+    }
+  });
+
+  updateCardVisibility();
 }
