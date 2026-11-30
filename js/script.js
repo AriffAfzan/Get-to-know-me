@@ -72,7 +72,7 @@ if ("IntersectionObserver" in window && navigationSections.length > 0) {
 }
 
 const revealItems = document.querySelectorAll(
-  ".section-heading, .interest-panel, .education-card, .toolkit-featured, .toolkit-group, .beyond-software, .project-card, .certificate-card, .certificate-filters, .contact-layout",
+  ".section-heading, .interest-panel, .education-card, .toolkit-featured, .toolkit-group, .beyond-software, .project-card, .certificate-card, .certificate-filters, .contact-heading, .contact-layout",
 );
 
 if ("IntersectionObserver" in window) {
