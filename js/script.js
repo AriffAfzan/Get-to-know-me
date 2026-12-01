@@ -111,6 +111,7 @@ if (secondaryProjectGrid) {
   updateProjectGridAlignment();
 }
 
+
 const certificateGallery = document.querySelector("[data-certificate-gallery]");
 
 if (certificateGallery) {
@@ -118,6 +119,9 @@ if (certificateGallery) {
   const filterBar = certificateGallery.querySelector("[data-certificate-filters]");
   const filterButtons = [...certificateGallery.querySelectorAll("[data-certificate-filter]")];
   const toggleButton = certificateGallery.querySelector("[data-certificate-toggle]");
+  const toggleText = toggleButton.querySelector("[data-toggle-text]");
+  const toggleDown = toggleButton.querySelector('[data-toggle-chevron="down"]');
+  const toggleUp = toggleButton.querySelector('[data-toggle-chevron="up"]');
   const resultsText = certificateGallery.querySelector("[data-certificate-results]");
   const totalDisplay = certificateGallery.closest("section").querySelector("[data-gallery-total]");
   const dialog = document.querySelector("[data-certificate-dialog]");
@@ -131,53 +135,6 @@ if (certificateGallery) {
   const nextButton = dialog.querySelector("[data-dialog-next]");
   const closeButton = dialog.querySelector("[data-dialog-close]");
   const initialLimit = 6;
-  const recognitionPriority = {
-    "academic-award": 7,
-    "four-star": 6,
-    "formal-qualification": 5,
-    "professional-certification": 4,
-    appreciation: 3,
-    workshop: 2,
-    participation: 1,
-  };
-  const sourceOrder = new Map(certificateCards.map((card, index) => [card, index]));
-
-  const readCertificateDate = (card) => {
-    const text = card.querySelector(".certificate-date")?.textContent.trim() || "";
-    if (!text) return { year: 0, precision: 0, timestamp: 0 };
-
-    // For a date range, sort by its final day (for example, 23–24 Jun 2026).
-    const range = text.match(/^\d{1,2}\s*[–-]\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})$/);
-    const normalized = range ? range[1] : text;
-    const year = Number(normalized.match(/\b(20\d{2})\b/)?.[1] || 0);
-    if (/^20\d{2}$/.test(normalized)) return { year, precision: 0, timestamp: 0 };
-
-    const timestamp = Date.parse(normalized);
-    return { year, precision: 1, timestamp: Number.isNaN(timestamp) ? 0 : timestamp };
-  };
-
-  // Data attributes make future additions join the same recognition/date ordering.
-  certificateCards.sort((a, b) => {
-    const priorityDifference = (recognitionPriority[b.dataset.recognition] || 0)
-      - (recognitionPriority[a.dataset.recognition] || 0);
-    if (priorityDifference) return priorityDifference;
-
-    // Award ranks are only used when a certificate has a verified level.
-    const awardRankDifference = Number(b.dataset.awardRank || 0) - Number(a.dataset.awardRank || 0);
-    if (awardRankDifference) return awardRankDifference;
-
-    const dateA = readCertificateDate(a);
-    const dateB = readCertificateDate(b);
-    if (dateA.year !== dateB.year) return dateB.year - dateA.year;
-    if (dateA.precision !== dateB.precision) return dateB.precision - dateA.precision;
-    if (dateA.timestamp !== dateB.timestamp) return dateB.timestamp - dateA.timestamp;
-
-    const editorialDifference = Number(a.dataset.editorialOrder || 99)
-      - Number(b.dataset.editorialOrder || 99);
-    return editorialDifference || sourceOrder.get(a) - sourceOrder.get(b);
-  });
-
-  certificateCards.forEach((card) => certificateGallery.querySelector("[data-certificate-grid]").append(card));
 
   let activeFilter = "all";
   let expanded = false;
@@ -189,58 +146,55 @@ if (certificateGallery) {
     activeFilter === "all" || card.dataset.category === activeFilter,
   );
 
-  const updateCardVisibility = () => {
+  const visibleCards = () => {
     const matches = matchingCards();
-    const visible = expanded ? matches : matches.slice(0, initialLimit);
+    return expanded ? matches : matches.slice(0, initialLimit);
+  };
+
+  const updateCardVisibility = () => {
+    const visible = visibleCards();
     const visibleSet = new Set(visible);
+    const matches = matchingCards();
 
     certificateCards.forEach((card) => {
       card.hidden = !visibleSet.has(card);
     });
 
-    const remainingCount = Math.max(0, matches.length - initialLimit);
     toggleButton.hidden = matches.length <= initialLimit;
-    toggleButton.textContent = expanded ? "Show Fewer Certificates" : "Show All Certificates";
     toggleButton.setAttribute("aria-expanded", String(expanded));
-    resultsText.textContent = `Showing ${visible.length} of ${matches.length} ${matches.length === 1 ? "certificate" : "certificates"}`;
-
-    // Preserve a clear accessible label for the collection control.
-    toggleButton.setAttribute(
-      "aria-label",
-      expanded ? "Show fewer certificates" : `Show all ${matches.length} certificates`,
-    );
+    toggleText.textContent = expanded ? "Show fewer" : "Show all " + matches.length + " certificates";
+    toggleDown.hidden = expanded;
+    toggleUp.hidden = !expanded;
+    toggleButton.setAttribute("aria-label", expanded ? "Show fewer certificates" : "Show all " + matches.length + " certificates");
+    resultsText.textContent = "Showing " + visible.length + " of " + matches.length + " " + (matches.length === 1 ? "certificate" : "certificates");
   };
 
   const setFilter = (filter) => {
     activeFilter = filter;
     expanded = false;
     filterButtons.forEach((button) => {
-      const selected = button.dataset.certificateFilter === activeFilter;
-      button.setAttribute("aria-pressed", String(selected));
+      button.setAttribute("aria-pressed", String(button.dataset.certificateFilter === activeFilter));
     });
     updateCardVisibility();
   };
 
   const categoryCounts = new Map();
   certificateCards.forEach((card) => {
-    categoryCounts.set(card.dataset.category, (categoryCounts.get(card.dataset.category) || 0) + 1);
+    const category = card.dataset.category;
+    categoryCounts.set(category, (categoryCounts.get(category) || 0) + 1);
   });
-  totalDisplay.textContent = String(certificateCards.length);
-  certificateGallery.querySelector('[data-filter-count="all"]').textContent = String(certificateCards.length);
 
+  totalDisplay.textContent = String(certificateCards.length);
   filterButtons.forEach((button) => {
-    if (button.dataset.certificateFilter === "all") {
-      button.querySelector("[data-filter-count]").textContent = String(certificateCards.length);
-      button.addEventListener("click", () => setFilter("all"));
-      return;
-    }
-    const count = categoryCounts.get(button.dataset.certificateFilter) || 0;
+    const filter = button.dataset.certificateFilter;
+    const count = filter === "all" ? certificateCards.length : (categoryCounts.get(filter) || 0);
     button.querySelector("[data-filter-count]").textContent = String(count);
-    button.hidden = count === 0;
-    button.addEventListener("click", () => setFilter(button.dataset.certificateFilter));
+    button.setAttribute("aria-label", "Show " + (filter === "all" ? "all" : filter) + " certificates (" + count + ")");
+    button.hidden = filter !== "all" && count === 0;
+    button.addEventListener("click", () => setFilter(filter));
   });
+
   filterBar.hidden = false;
-  filterButtons[0].setAttribute("aria-pressed", "true");
 
   toggleButton.addEventListener("click", () => {
     expanded = !expanded;
@@ -250,25 +204,24 @@ if (certificateGallery) {
   const renderDialogItem = () => {
     const card = dialogItems[openIndex];
     const link = card.querySelector("[data-open-certificate]");
-    const image = card.querySelector("img");
     const title = card.querySelector("h3").textContent.trim();
     const issuer = card.querySelector(".certificate-issuer").textContent.trim();
     const date = card.querySelector(".certificate-date")?.textContent.trim() || "";
     const category = card.querySelector(".certificate-category").textContent.trim();
 
     dialogImage.src = link.href;
-    dialogImage.alt = `${title} certificate issued by ${issuer}${date ? `, ${date}` : ""}`;
+    dialogImage.alt = title + " certificate issued by " + issuer + (date ? ", " + date : "");
     dialogTitle.textContent = title;
     dialogIssuer.textContent = issuer;
     dialogCategory.textContent = category;
     dialogDate.textContent = date;
-    dialogPosition.textContent = `${openIndex + 1} / ${dialogItems.length}`;
+    dialogPosition.textContent = (openIndex + 1) + " / " + dialogItems.length;
     previousButton.disabled = dialogItems.length < 2;
     nextButton.disabled = dialogItems.length < 2;
   };
 
   const openCertificate = (card, link) => {
-    dialogItems = matchingCards();
+    dialogItems = visibleCards();
     openIndex = dialogItems.indexOf(card);
     opener = link;
     if (openIndex < 0) return;
@@ -279,11 +232,28 @@ if (certificateGallery) {
   };
 
   certificateCards.forEach((card) => {
-    const link = card.querySelector("[data-open-certificate]");
-    link.addEventListener("click", (event) => {
-      if (typeof dialog.showModal !== "function") return;
-      event.preventDefault();
-      openCertificate(card, link);
+    const title = card.querySelector("h3")?.textContent.trim() || "Certificate";
+    const image = card.querySelector(".certificate-image-frame img");
+    const enlargeLink = card.querySelector(".certificate-enlarge[data-open-certificate]");
+    if (image && enlargeLink) {
+      const imageLink = document.createElement("a");
+      imageLink.className = "certificate-image-link";
+      imageLink.href = enlargeLink.href;
+      imageLink.dataset.openCertificate = "";
+      imageLink.setAttribute("aria-label", "Open full-size certificate: " + title);
+      image.before(imageLink);
+      imageLink.append(image);
+    }
+    const triggers = [...card.querySelectorAll("[data-open-certificate]")];
+    triggers.forEach((link) => {
+      if (link.classList.contains("certificate-image-link")) {
+        link.setAttribute("aria-label", "Open full-size certificate: " + title);
+      }
+      link.addEventListener("click", (event) => {
+        if (typeof dialog.showModal !== "function") return;
+        event.preventDefault();
+        openCertificate(card, link);
+      });
     });
   });
 
@@ -296,9 +266,7 @@ if (certificateGallery) {
   previousButton.addEventListener("click", () => moveDialog(-1));
   nextButton.addEventListener("click", () => moveDialog(1));
   closeButton.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("cancel", () => {
-    document.body.classList.remove("certificate-dialog-open");
-  });
+  dialog.addEventListener("cancel", () => document.body.classList.remove("certificate-dialog-open"));
   dialog.addEventListener("close", () => {
     document.body.classList.remove("certificate-dialog-open");
     if (opener?.isConnected) opener.focus({ preventScroll: true });
@@ -313,5 +281,5 @@ if (certificateGallery) {
     }
   });
 
-  updateCardVisibility();
+  setFilter("all");
 }

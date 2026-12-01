@@ -434,330 +434,292 @@
             <h2 id="achievements-title">Milestones that <span>matter.</span></h2>
             <p class="section-intro">A collection of certificates, recognitions and qualifications earned throughout my academic journey.</p>
           </div>
-          <p class="certificate-total"><strong data-gallery-total>—</strong> <span>certificates</span></p>
+          <p class="certificate-total"><strong data-gallery-total>—</strong><span>certificates</span></p>
         </div>
       </div>
 
       <div class="certificate-gallery" data-certificate-gallery>
         <div class="certificate-filters" role="group" aria-label="Filter certificates by category" data-certificate-filters hidden>
-          <button class="certificate-filter" type="button" data-certificate-filter="all" aria-pressed="false">All <span data-filter-count="all">—</span></button>
-          <button class="certificate-filter" type="button" data-certificate-filter="achievements" aria-pressed="false">Achievements <span data-filter-count="achievements">—</span></button>
-          <button class="certificate-filter" type="button" data-certificate-filter="qualifications" aria-pressed="false">Qualifications <span data-filter-count="qualifications">—</span></button>
-          <button class="certificate-filter" type="button" data-certificate-filter="certifications" aria-pressed="false">Certifications <span data-filter-count="certifications">—</span></button>
-          <button class="certificate-filter" type="button" data-certificate-filter="appreciation" aria-pressed="false">Appreciation <span data-filter-count="appreciation">—</span></button>
-          <button class="certificate-filter" type="button" data-certificate-filter="participation" aria-pressed="false">Participation <span data-filter-count="participation">—</span></button>
-          <button class="certificate-filter" type="button" data-certificate-filter="workshops" aria-pressed="false">Workshops <span data-filter-count="workshops">—</span></button>
+          <button class="certificate-filter" type="button" data-certificate-filter="all" data-filter-tone="all" aria-pressed="false" aria-label="Show all certificates"><span class="certificate-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span><span class="certificate-filter-copy"><strong data-filter-count="all">—</strong><span class="certificate-filter-label">All</span></span></button>
+          <button class="certificate-filter" type="button" data-certificate-filter="achievements" data-filter-tone="achievements" aria-pressed="false" aria-label="Show achievements certificates"><span class="certificate-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v2a4 4 0 0 0 4 4M16 6h3v2a4 4 0 0 1-4 4M12 12v5m-4 3h8m-7 0 1-3h4l1 3"/></svg></span><span class="certificate-filter-copy"><strong data-filter-count="achievements">—</strong><span class="certificate-filter-label">Achievements</span></span></button>
+          <button class="certificate-filter" type="button" data-certificate-filter="qualifications" data-filter-tone="qualifications" aria-pressed="false" aria-label="Show qualifications certificates"><span class="certificate-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11v5c3 2 7 2 10 0v-5m5-2v6"/></svg></span><span class="certificate-filter-copy"><strong data-filter-count="qualifications">—</strong><span class="certificate-filter-label">Qualifications</span></span></button>
+          <button class="certificate-filter" type="button" data-certificate-filter="certifications" data-filter-tone="certifications" aria-pressed="false" aria-label="Show certifications certificates"><span class="certificate-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 15 5l4 .5.5 4 2 2.5-2 3 .5 4-4 .5-4 2-3-2-4-.5-.5-4-2-3 2-2.5-.5-4 4-.5L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="certificate-filter-copy"><strong data-filter-count="certifications">—</strong><span class="certificate-filter-label">Certifications</span></span></button>
+          <button class="certificate-filter" type="button" data-certificate-filter="appreciation" data-filter-tone="appreciation" aria-pressed="false" aria-label="Show appreciation certificates"><span class="certificate-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.5c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8.8 2.5Z"/></svg></span><span class="certificate-filter-copy"><strong data-filter-count="appreciation">—</strong><span class="certificate-filter-label">Appreciation</span></span></button>
+          <button class="certificate-filter" type="button" data-certificate-filter="participation" data-filter-tone="participation" aria-pressed="false" aria-label="Show participation certificates"><span class="certificate-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1H3Zm13-9a3 3 0 1 0-1-5.8M18 14a5 5 0 0 1 3 5v1h-3"/></svg></span><span class="certificate-filter-copy"><strong data-filter-count="participation">—</strong><span class="certificate-filter-label">Participation</span></span></button>
+          <button class="certificate-filter" type="button" data-certificate-filter="workshops" data-filter-tone="workshops" aria-pressed="false" aria-label="Show workshops certificates"><span class="certificate-filter-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8m-4-4v4"/><path d="m8 13 3-3 2 2 3-4"/></svg></span><span class="certificate-filter-copy"><strong data-filter-count="workshops">—</strong><span class="certificate-filter-label">Workshops</span></span></button>
         </div>
         <p class="certificate-results" data-certificate-results aria-live="polite">Certificate collection</p>
 
         <div class="certificate-grid" data-certificate-grid>
-        <article class="certificate-card" data-certificate-card data-category="achievements" data-recognition="academic-award" data-editorial-order="1">
+        <article class="certificate-card" data-certificate-card data-category="achievements">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/director-award-2025.webp" data-open-certificate aria-label="View full-size certificate: Director's Award certificate issued by Kolej Vokasional Kuala Selangor, 2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/director-award-2025.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Achievements</span><span class="certificate-kind">Academic award</span></div>
-              <h3>Director&#x27;s Award</h3>
+              <div class="certificate-tags"><span class="certificate-category">Achievements</span><span class="certificate-kind">Academic Award</span></div>
+              <h3>Director's Award (Anugerah Pengarah)</h3>
               <p class="certificate-issuer">Kolej Vokasional Kuala Selangor</p>
-              <p class="certificate-date">2025</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/director-award-2025.webp" data-open-certificate aria-label="View full-size certificate: Director's Award certificate issued by Kolej Vokasional Kuala Selangor, 2025">View certificate <span aria-hidden="true">↗</span></a>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2025">2025</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="achievements" data-recognition="academic-award" data-editorial-order="2">
+        <article class="certificate-card" data-certificate-card data-category="achievements">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/best-programme-student-dvm-2025.webp" data-open-certificate aria-label="View full-size certificate: Best Programme Student — DVM certificate issued by Kolej Vokasional Kuala Selangor, 2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/best-programme-student-dvm-2025.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Achievements</span><span class="certificate-kind">Academic award</span></div>
+              <div class="certificate-tags"><span class="certificate-category">Achievements</span><span class="certificate-kind">Best Programme Student</span></div>
               <h3>Best Programme Student — DVM</h3>
               <p class="certificate-issuer">Kolej Vokasional Kuala Selangor</p>
-              <p class="certificate-date">2025</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/best-programme-student-dvm-2025.webp" data-open-certificate aria-label="View full-size certificate: Best Programme Student — DVM certificate issued by Kolej Vokasional Kuala Selangor, 2025">View certificate <span aria-hidden="true">↗</span></a>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2025">2025</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="achievements" data-recognition="academic-award" data-editorial-order="3">
+        <article class="certificate-card" data-certificate-card data-category="achievements">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/best-programme-student-svm-semester-1-2023.webp" data-open-certificate aria-label="View full-size certificate: Best Programme Student — SVM, Semester 1 certificate issued by Kolej Vokasional Kuala Selangor, 2023"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/best-programme-student-svm-semester-1-2023.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Achievements</span><span class="certificate-kind">Academic award</span></div>
+              <div class="certificate-tags"><span class="certificate-category">Achievements</span><span class="certificate-kind">Best Programme Student</span></div>
               <h3>Best Programme Student — SVM, Semester 1</h3>
               <p class="certificate-issuer">Kolej Vokasional Kuala Selangor</p>
-              <p class="certificate-date">2023</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/best-programme-student-svm-semester-1-2023.webp" data-open-certificate aria-label="View full-size certificate: Best Programme Student — SVM, Semester 1 certificate issued by Kolej Vokasional Kuala Selangor, 2023">View certificate <span aria-hidden="true">↗</span></a>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2023">2023</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="achievements" data-recognition="four-star">
+        <article class="certificate-card" data-certificate-card data-category="achievements">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/m-vels-four-star-team-award-2026.webp" data-open-certificate aria-label="View full-size certificate: Four-Star Award — M-VELS certificate issued by Kolej Vokasional Miri · Jabatan Pendidikan dan Inovasi, 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/m-vels-four-star-team-award-2026.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Achievements</span><span class="certificate-kind">Team achievement</span></div>
-              <h3>Four-Star Award — M-VELS</h3>
+              <div class="certificate-tags"><span class="certificate-category">Achievements</span><span class="certificate-kind">Four-Star Award · Team</span></div>
+              <h3>Four-Star Award — M-VELS at 2nd National MirikiKStart 2026</h3>
               <p class="certificate-issuer">Kolej Vokasional Miri · Jabatan Pendidikan dan Inovasi</p>
-              <p class="certificate-date">2026</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/m-vels-four-star-team-award-2026.webp" data-open-certificate aria-label="View full-size certificate: Four-Star Award — M-VELS certificate issued by Kolej Vokasional Miri · Jabatan Pendidikan dan Inovasi, 2026">View certificate <span aria-hidden="true">↗</span></a>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2026">2026</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="certifications" data-recognition="professional-certification">
+        <article class="certificate-card" data-certificate-card data-category="qualifications">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
-              <img src="assets/certificates/public/icdl-ai-essentials-2026.webp" alt="" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Certifications</span><span class="certificate-kind">Professional certification</span></div>
-              <h3>AI Essentials</h3>
-              <p class="certificate-issuer">ICDL Asia</p>
-              <p class="certificate-date">5 Nov 2026</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/icdl-ai-essentials-2026.webp" data-open-certificate aria-label="View full-size certificate: AI Essentials certificate issued by ICDL Asia, 5 Nov 2026">View certificate <span aria-hidden="true">↗</span></a>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="certificate-card" data-certificate-card data-category="qualifications" data-recognition="formal-qualification">
-          <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/malaysian-skills-certificate-level-3-application-development.webp" data-open-certificate aria-label="View full-size certificate: Malaysian Skills Certificate — Level 3, Application Development certificate issued by Department of Skills Development · Ministry of Human Resources, Malaysia, 2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/malaysian-skills-certificate-level-3-application-development.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Qualifications</span><span class="certificate-kind">Qualification</span></div>
+              <div class="certificate-tags"><span class="certificate-category">Qualifications</span><span class="certificate-kind">Level 3</span></div>
               <h3>Malaysian Skills Certificate — Level 3, Application Development</h3>
               <p class="certificate-issuer">Department of Skills Development · Ministry of Human Resources, Malaysia</p>
-              <p class="certificate-date">2025</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/malaysian-skills-certificate-level-3-application-development.webp" data-open-certificate aria-label="View full-size certificate: Malaysian Skills Certificate — Level 3, Application Development certificate issued by Department of Skills Development · Ministry of Human Resources, Malaysia, 2025">View certificate <span aria-hidden="true">↗</span></a>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2025">2025</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="certifications" data-recognition="professional-certification">
+        <article class="certificate-card" data-certificate-card data-category="certifications">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/icdl-ai-essentials-2026.webp" data-open-certificate aria-label="View full-size certificate: AI Essentials certificate issued by ICDL Asia, 5 Nov 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
+              <img src="assets/certificates/public/icdl-ai-essentials-2026.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="certificate-card-copy">
+              <div class="certificate-tags"><span class="certificate-category">Certifications</span></div>
+              <h3>AI Essentials</h3>
+              <p class="certificate-issuer">ICDL Asia</p>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2026-11-05">5 Nov 2026</time></p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="certificate-card" data-certificate-card data-category="certifications">
+          <figure class="certificate-figure">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/ibm-ai-fundamentals-2026.webp" data-open-certificate aria-label="View full-size certificate: AI Fundamentals: Foundations for Understanding AI certificate issued by IBM SkillsBuild, 4 Nov 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/ibm-ai-fundamentals-2026.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Certifications</span><span class="certificate-kind">Professional certification</span></div>
+              <div class="certificate-tags"><span class="certificate-category">Certifications</span><span class="certificate-kind">Completed</span></div>
               <h3>AI Fundamentals: Foundations for Understanding AI</h3>
               <p class="certificate-issuer">IBM SkillsBuild</p>
-              <p class="certificate-date">4 Nov 2026</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/ibm-ai-fundamentals-2026.webp" data-open-certificate aria-label="View full-size certificate: AI Fundamentals: Foundations for Understanding AI certificate issued by IBM SkillsBuild, 4 Nov 2026">View certificate <span aria-hidden="true">↗</span></a>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2026-11-04">4 Nov 2026</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="certifications" data-recognition="professional-certification">
+        <article class="certificate-card" data-certificate-card data-category="certifications">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/fen-proaktif-2-course-completion-2026.webp" data-open-certificate aria-label="View full-size certificate: FEN Proaktif 2.0 — Course Completion certificate issued by Financial Education Network, 13 Aug 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/fen-proaktif-2-course-completion-2026.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Certifications</span><span class="certificate-kind">Course completion</span></div>
+              <div class="certificate-tags"><span class="certificate-category">Certifications</span><span class="certificate-kind">Completed</span></div>
               <h3>FEN Proaktif 2.0 — Course Completion</h3>
               <p class="certificate-issuer">Financial Education Network</p>
-              <p class="certificate-date">13 Aug 2026</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/fen-proaktif-2-course-completion-2026.webp" data-open-certificate aria-label="View full-size certificate: FEN Proaktif 2.0 — Course Completion certificate issued by Financial Education Network, 13 Aug 2026">View certificate <span aria-hidden="true">↗</span></a>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2026-08-13">13 Aug 2026</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="participation" data-recognition="participation">
+        <article class="certificate-card" data-certificate-card data-category="appreciation">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
-              <img src="assets/certificates/public/kvskills-2024-web-technology-participation.webp" alt="" loading="lazy" decoding="async">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/kvks-final-year-project-showcase-committee-2026.webp" data-open-certificate aria-label="View full-size certificate: Final Year Project Showcase Committee Contribution certificate issued by Kolej Vokasional Kuala Selangor, 27 Feb 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
+              <img src="assets/certificates/public/kvks-final-year-project-showcase-committee-2026.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Participation</span><span class="certificate-kind">Participation</span></div>
-              <h3>KVSkills 2024 — Web Technology Participation</h3>
-              <p class="certificate-issuer">Jabatan Teknologi Maklumat · Kolej Vokasional Kuala Selangor</p>
-              <p class="certificate-date">15 Aug 2024</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/kvskills-2024-web-technology-participation.webp" data-open-certificate aria-label="View full-size certificate: KVSkills 2024 — Web Technology Participation certificate issued by Jabatan Teknologi Maklumat · Kolej Vokasional Kuala Selangor, 15 Aug 2024">View certificate <span aria-hidden="true">↗</span></a>
+              <div class="certificate-tags"><span class="certificate-category">Appreciation</span><span class="certificate-kind">Committee</span></div>
+              <h3>Committee — Final Year Project Showcase</h3>
+              <p class="certificate-issuer">Kolej Vokasional Kuala Selangor</p>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2026-02-27">27 Feb 2026</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="participation" data-recognition="participation">
+        <article class="certificate-card" data-certificate-card data-category="appreciation">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/check-point-p2-event-contribution-2026.webp" data-open-certificate aria-label="View full-size certificate: Check Point P2 Event Contribution certificate issued by Pejabat Pendidikan Daerah Kuala Selangor, 12 Feb 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
+              <img src="assets/certificates/public/check-point-p2-event-contribution-2026.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="certificate-card-copy">
+              <div class="certificate-tags"><span class="certificate-category">Appreciation</span><span class="certificate-kind">Event contribution</span></div>
+              <h3>Check Point P2 Contribution — MSS Kuala Selangor District Cross-Country</h3>
+              <p class="certificate-issuer">Pejabat Pendidikan Daerah Kuala Selangor</p>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2026-02-12">12 Feb 2026</time></p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="certificate-card" data-certificate-card data-category="appreciation">
+          <figure class="certificate-figure">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/kvks-svm-intake-interview-committee-2025.webp" data-open-certificate aria-label="View full-size certificate: SVM Student Intake Interview Committee Contribution certificate issued by Kolej Vokasional Kuala Selangor, 5 Dec 2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
+              <img src="assets/certificates/public/kvks-svm-intake-interview-committee-2025.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="certificate-card-copy">
+              <div class="certificate-tags"><span class="certificate-category">Appreciation</span><span class="certificate-kind">Committee</span></div>
+              <h3>Committee — SVM 2026 Student Intake Interviews</h3>
+              <p class="certificate-issuer">Kolej Vokasional Kuala Selangor</p>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2025-12-05">5 Dec 2025</time></p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="certificate-card" data-certificate-card data-category="appreciation">
+          <figure class="certificate-figure">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/appreciation-brazil-official-visit-2025.webp" data-open-certificate aria-label="View full-size certificate: Appreciation — Official Visit of Brazil&#39;s President certificate issued by Pejabat Perdana Menteri, 25 Oct 2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
+              <img src="assets/certificates/public/appreciation-brazil-official-visit-2025.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="certificate-card-copy">
+              <div class="certificate-tags"><span class="certificate-category">Appreciation</span><span class="certificate-kind">Contributor</span></div>
+              <h3>Official Visit of Brazil's President</h3>
+              <p class="certificate-issuer">Pejabat Perdana Menteri</p>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2025-10-25">25 Oct 2025</time></p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="certificate-card" data-certificate-card data-category="appreciation">
+          <figure class="certificate-figure">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/appreciation-south-africa-official-visit-2025.webp" data-open-certificate aria-label="View full-size certificate: Appreciation — Official Visit of South Africa&#39;s President certificate issued by Pejabat Perdana Menteri, 25 Oct 2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
+              <img src="assets/certificates/public/appreciation-south-africa-official-visit-2025.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="certificate-card-copy">
+              <div class="certificate-tags"><span class="certificate-category">Appreciation</span><span class="certificate-kind">Contributor</span></div>
+              <h3>Official Visit of South Africa's President</h3>
+              <p class="certificate-issuer">Pejabat Perdana Menteri</p>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2025-10-25">25 Oct 2025</time></p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="certificate-card" data-certificate-card data-category="participation">
+          <figure class="certificate-figure">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/international-innovation-design-competition-m-vels-2026.webp" data-open-certificate aria-label="View full-size certificate: International Invention, Innovation and Design Competition — M-VELS certificate issued by Kolej Vokasional Tanah Merah, 27 Apr 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/international-innovation-design-competition-m-vels-2026.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
               <div class="certificate-tags"><span class="certificate-category">Participation</span><span class="certificate-kind">Team participation</span></div>
               <h3>International Invention, Innovation and Design Competition — M-VELS</h3>
               <p class="certificate-issuer">Kolej Vokasional Tanah Merah</p>
-              <p class="certificate-date">27 Apr 2026</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/international-innovation-design-competition-m-vels-2026.webp" data-open-certificate aria-label="View full-size certificate: International Invention, Innovation and Design Competition — M-VELS certificate issued by Kolej Vokasional Tanah Merah, 27 Apr 2026">View certificate <span aria-hidden="true">↗</span></a>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2026-04-27">27 Apr 2026</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="participation" data-recognition="participation">
+        <article class="certificate-card" data-certificate-card data-category="participation">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/creative-raya-card-competition-participation-2026.webp" data-open-certificate aria-label="View full-size certificate: Creative Raya Card Competition Participation certificate issued by Jabatan Teknologi Maklumat, Kolej Vokasional Kuala Selangor, 10 Mar 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
+              <img src="assets/certificates/public/creative-raya-card-competition-participation-2026.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="certificate-card-copy">
+              <div class="certificate-tags"><span class="certificate-category">Participation</span></div>
+              <h3>Creative Raya Card Competition</h3>
+              <p class="certificate-issuer">Jabatan Teknologi Maklumat · Kolej Vokasional Kuala Selangor</p>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2026-03-10">10 Mar 2026</time></p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="certificate-card" data-certificate-card data-category="participation">
+          <figure class="certificate-figure">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/bett-asia-school-challenge-team-participation-2025.webp" data-open-certificate aria-label="View full-size certificate: Bett Asia School Challenge — ResQFlood Team Participation certificate issued by Bett Asia · Google for Education, 2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/bett-asia-school-challenge-team-participation-2025.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
               <div class="certificate-tags"><span class="certificate-category">Participation</span><span class="certificate-kind">Team participation</span></div>
-              <h3>Bett Asia School Challenge — ResQFlood Team Participation</h3>
+              <h3>BETT Asia School Challenge — Team ResQFlood</h3>
               <p class="certificate-issuer">Bett Asia · Google for Education</p>
-              <p class="certificate-date">2025</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/bett-asia-school-challenge-team-participation-2025.webp" data-open-certificate aria-label="View full-size certificate: Bett Asia School Challenge — ResQFlood Team Participation certificate issued by Bett Asia · Google for Education, 2025">View certificate <span aria-hidden="true">↗</span></a>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time>1–2 Oct 2025</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="workshops" data-recognition="workshop">
+        <article class="certificate-card" data-certificate-card data-category="participation">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/kvskills-2024-web-technology-participation.webp" data-open-certificate aria-label="View full-size certificate: KVSkills 2024 — Web Technology Participation certificate issued by Jabatan Teknologi Maklumat · Kolej Vokasional Kuala Selangor, 15 Aug 2024"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
+              <img src="assets/certificates/public/kvskills-2024-web-technology-participation.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="certificate-card-copy">
+              <div class="certificate-tags"><span class="certificate-category">Participation</span></div>
+              <h3>KVSkills 2024 — Web Technology</h3>
+              <p class="certificate-issuer">Jabatan Teknologi Maklumat · Kolej Vokasional Kuala Selangor</p>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2024-08-15">15 Aug 2024</time></p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="certificate-card" data-certificate-card data-category="workshops">
+          <figure class="certificate-figure">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/bett-asia-day-1-2026.webp" data-open-certificate aria-label="View full-size certificate: Bett Asia 2026 — Day 1 certificate issued by Bett Asia, 23 Sep 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/bett-asia-day-1-2026.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Workshops</span><span class="certificate-kind">Conference participation</span></div>
-              <h3>Bett Asia 2026 — Day 1</h3>
+              <div class="certificate-tags"><span class="certificate-category">Workshops</span><span class="certificate-kind">Conference participation · 9 CPD credits</span></div>
+              <h3>BETT Asia 2026 — Day 1</h3>
               <p class="certificate-issuer">Bett Asia</p>
-              <p class="certificate-date">23 Sep 2026</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/bett-asia-day-1-2026.webp" data-open-certificate aria-label="View full-size certificate: Bett Asia 2026 — Day 1 certificate issued by Bett Asia, 23 Sep 2026">View certificate <span aria-hidden="true">↗</span></a>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time datetime="2026-09-23">23 Sep 2026</time></p>
             </figcaption>
           </figure>
         </article>
-        <article class="certificate-card" data-certificate-card data-category="workshops" data-recognition="workshop">
+        <article class="certificate-card" data-certificate-card data-category="workshops">
           <figure class="certificate-figure">
-            <div class="certificate-image-frame">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/basic-laravel-workshop-web-app-competition-2026.webp" data-open-certificate aria-label="View full-size certificate: Basic Laravel Workshop and Web Application Development Competition participation certificate issued by Synchro Network and Kolej Vokasional Kuala Selangor, 23 and 24 Jun 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
+              <img src="assets/certificates/public/basic-laravel-workshop-web-app-competition-2026.webp" alt="" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="certificate-card-copy">
+              <div class="certificate-tags"><span class="certificate-category">Workshops</span><span class="certificate-kind">Workshop &amp; competition participation</span></div>
+              <h3>Basic Laravel Workshop &amp; Web Application Development Competition</h3>
+              <p class="certificate-issuer">Synchro Network · Kolej Vokasional Kuala Selangor</p>
+              <p class="certificate-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9h17"/></svg><time>23–24 Jun 2026</time></p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="certificate-card" data-certificate-card data-category="workshops">
+          <figure class="certificate-figure">
+            <div class="certificate-image-frame"><a class="certificate-enlarge" href="assets/certificates/public/integrated-system-to-hosting-workshop.webp" data-open-certificate aria-label="View full-size certificate: Integrated System to Hosting Workshop certificate issued by Kolej Vokasional Kuala Selangor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m9 15 6-6m-5 0h5v5"/></svg><span class="visually-hidden">View full-size certificate</span></a>
               <img src="assets/certificates/public/integrated-system-to-hosting-workshop.webp" alt="" loading="lazy" decoding="async">
             </div>
             <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Workshops</span><span class="certificate-kind">Workshop participation</span></div>
+              <div class="certificate-tags"><span class="certificate-category">Workshops</span></div>
               <h3>Integrated System to Hosting Workshop</h3>
               <p class="certificate-issuer">Kolej Vokasional Kuala Selangor</p>
 
 
-              <a class="certificate-view-link" href="assets/certificates/public/integrated-system-to-hosting-workshop.webp" data-open-certificate aria-label="View full-size certificate: Integrated System to Hosting Workshop certificate issued by Kolej Vokasional Kuala Selangor">View certificate <span aria-hidden="true">↗</span></a>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="certificate-card" data-certificate-card data-category="appreciation" data-recognition="appreciation">
-          <figure class="certificate-figure">
-            <div class="certificate-image-frame">
-              <img src="assets/certificates/public/appreciation-brazil-official-visit-2025.webp" alt="" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Appreciation</span><span class="certificate-kind">Appreciation</span></div>
-              <h3>Appreciation — Official Visit of Brazil&#x27;s President</h3>
-              <p class="certificate-issuer">Pejabat Perdana Menteri</p>
-              <p class="certificate-date">25 Oct 2025</p>
 
-              <a class="certificate-view-link" href="assets/certificates/public/appreciation-brazil-official-visit-2025.webp" data-open-certificate aria-label="View full-size certificate: Appreciation — Official Visit of Brazil&amp;#x27;s President certificate issued by Pejabat Perdana Menteri, 25 Oct 2025">View certificate <span aria-hidden="true">↗</span></a>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="certificate-card" data-certificate-card data-category="appreciation" data-recognition="appreciation">
-          <figure class="certificate-figure">
-            <div class="certificate-image-frame">
-              <img src="assets/certificates/public/appreciation-south-africa-official-visit-2025.webp" alt="" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Appreciation</span><span class="certificate-kind">Appreciation</span></div>
-              <h3>Appreciation — Official Visit of South Africa&#x27;s President</h3>
-              <p class="certificate-issuer">Pejabat Perdana Menteri</p>
-              <p class="certificate-date">25 Oct 2025</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/appreciation-south-africa-official-visit-2025.webp" data-open-certificate aria-label="View full-size certificate: Appreciation — Official Visit of South Africa&amp;#x27;s President certificate issued by Pejabat Perdana Menteri, 25 Oct 2025">View certificate <span aria-hidden="true">↗</span></a>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="certificate-card" data-certificate-card data-category="appreciation" data-recognition="appreciation">
-          <figure class="certificate-figure">
-            <div class="certificate-image-frame">
-              <img src="assets/certificates/public/check-point-p2-event-contribution-2026.webp" alt="" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Appreciation</span><span class="certificate-kind">Event contribution</span></div>
-              <h3>Check Point P2 Event Contribution</h3>
-              <p class="certificate-issuer">Pejabat Pendidikan Daerah Kuala Selangor</p>
-              <p class="certificate-date">12 Feb 2026</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/check-point-p2-event-contribution-2026.webp" data-open-certificate aria-label="View full-size certificate: Check Point P2 Event Contribution certificate issued by Pejabat Pendidikan Daerah Kuala Selangor, 12 Feb 2026">View certificate <span aria-hidden="true">↗</span></a>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="certificate-card" data-certificate-card data-category="appreciation" data-recognition="appreciation">
-          <figure class="certificate-figure">
-            <div class="certificate-image-frame">
-              <img src="assets/certificates/public/kvks-final-year-project-showcase-committee-2026.webp" alt="" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Appreciation</span><span class="certificate-kind">Committee contribution</span></div>
-              <h3>Final Year Project Showcase Committee</h3>
-              <p class="certificate-issuer">Kolej Vokasional Kuala Selangor</p>
-              <p class="certificate-date">27 Feb 2026</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/kvks-final-year-project-showcase-committee-2026.webp" data-open-certificate aria-label="View full-size certificate: Final Year Project Showcase Committee Contribution certificate issued by Kolej Vokasional Kuala Selangor, 27 Feb 2026">View certificate <span aria-hidden="true">↗</span></a>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="certificate-card" data-certificate-card data-category="appreciation" data-recognition="appreciation">
-          <figure class="certificate-figure">
-            <div class="certificate-image-frame">
-              <img src="assets/certificates/public/kvks-svm-intake-interview-committee-2025.webp" alt="" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Appreciation</span><span class="certificate-kind">Committee contribution</span></div>
-              <h3>SVM Student Intake Interview Committee</h3>
-              <p class="certificate-issuer">Kolej Vokasional Kuala Selangor</p>
-              <p class="certificate-date">5 Dec 2025</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/kvks-svm-intake-interview-committee-2025.webp" data-open-certificate aria-label="View full-size certificate: SVM Student Intake Interview Committee Contribution certificate issued by Kolej Vokasional Kuala Selangor, 5 Dec 2025">View certificate <span aria-hidden="true">↗</span></a>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="certificate-card" data-certificate-card data-category="participation" data-recognition="participation">
-          <figure class="certificate-figure">
-            <div class="certificate-image-frame">
-              <img src="assets/certificates/public/creative-raya-card-competition-participation-2026.webp" alt="" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Participation</span><span class="certificate-kind">Competition participation</span></div>
-              <h3>Creative Raya Card Competition</h3>
-              <p class="certificate-issuer">Jabatan Teknologi Maklumat · Kolej Vokasional Kuala Selangor</p>
-              <p class="certificate-date">10 Mar 2026</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/creative-raya-card-competition-participation-2026.webp" data-open-certificate aria-label="View full-size certificate: Creative Raya Card Competition Participation certificate issued by Jabatan Teknologi Maklumat, Kolej Vokasional Kuala Selangor, 10 Mar 2026">View certificate <span aria-hidden="true">↗</span></a>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="certificate-card" data-certificate-card data-category="workshops" data-recognition="workshop">
-          <figure class="certificate-figure">
-            <div class="certificate-image-frame">
-              <img src="assets/certificates/public/basic-laravel-workshop-web-app-competition-2026.webp" alt="" loading="lazy" decoding="async">
-            </div>
-            <figcaption class="certificate-card-copy">
-              <div class="certificate-tags"><span class="certificate-category">Workshops</span><span class="certificate-kind">Workshop and competition participation</span></div>
-              <h3>Basic Laravel Workshop &amp; Web Application Development Competition</h3>
-              <p class="certificate-issuer">Synchro Network · Kolej Vokasional Kuala Selangor</p>
-              <p class="certificate-date">23–24 Jun 2026</p>
-
-              <a class="certificate-view-link" href="assets/certificates/public/basic-laravel-workshop-web-app-competition-2026.webp" data-open-certificate aria-label="View full-size certificate: Basic Laravel Workshop and Web Application Development Competition participation certificate issued by Synchro Network and Kolej Vokasional Kuala Selangor, 23 and 24 Jun 2026">View certificate <span aria-hidden="true">↗</span></a>
             </figcaption>
           </figure>
         </article>
         </div>
 
-        <button class="certificate-show-more" type="button" data-certificate-toggle hidden>Show All Certificates</button>
+        <button class="certificate-toggle" type="button" data-certificate-toggle hidden aria-expanded="false"><span data-toggle-text>Show all certificates</span><svg data-toggle-chevron="down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg data-toggle-chevron="up" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="m6 15 6-6 6 6"/></svg></button>
         <noscript><p class="certificate-noscript">All certificates are shown below. Category filters and enlarged previews require JavaScript.</p></noscript>
       </div>
 
-      <dialog class="certificate-dialog" data-certificate-dialog aria-labelledby="certificate-dialog-title">
+<dialog class="certificate-dialog" data-certificate-dialog aria-labelledby="certificate-dialog-title">
         <div class="certificate-dialog-frame">
           <div class="certificate-dialog-header">
             <div>
