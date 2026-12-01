@@ -131,6 +131,54 @@ if (certificateGallery) {
   const nextButton = dialog.querySelector("[data-dialog-next]");
   const closeButton = dialog.querySelector("[data-dialog-close]");
   const initialLimit = 6;
+  const recognitionPriority = {
+    "academic-award": 7,
+    "four-star": 6,
+    "formal-qualification": 5,
+    "professional-certification": 4,
+    appreciation: 3,
+    workshop: 2,
+    participation: 1,
+  };
+  const sourceOrder = new Map(certificateCards.map((card, index) => [card, index]));
+
+  const readCertificateDate = (card) => {
+    const text = card.querySelector(".certificate-date")?.textContent.trim() || "";
+    if (!text) return { year: 0, precision: 0, timestamp: 0 };
+
+    // For a date range, sort by its final day (for example, 23–24 Jun 2026).
+    const range = text.match(/^\d{1,2}\s*[–-]\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})$/);
+    const normalized = range ? range[1] : text;
+    const year = Number(normalized.match(/\b(20\d{2})\b/)?.[1] || 0);
+    if (/^20\d{2}$/.test(normalized)) return { year, precision: 0, timestamp: 0 };
+
+    const timestamp = Date.parse(normalized);
+    return { year, precision: 1, timestamp: Number.isNaN(timestamp) ? 0 : timestamp };
+  };
+
+  // Data attributes make future additions join the same recognition/date ordering.
+  certificateCards.sort((a, b) => {
+    const priorityDifference = (recognitionPriority[b.dataset.recognition] || 0)
+      - (recognitionPriority[a.dataset.recognition] || 0);
+    if (priorityDifference) return priorityDifference;
+
+    // Award ranks are only used when a certificate has a verified level.
+    const awardRankDifference = Number(b.dataset.awardRank || 0) - Number(a.dataset.awardRank || 0);
+    if (awardRankDifference) return awardRankDifference;
+
+    const dateA = readCertificateDate(a);
+    const dateB = readCertificateDate(b);
+    if (dateA.year !== dateB.year) return dateB.year - dateA.year;
+    if (dateA.precision !== dateB.precision) return dateB.precision - dateA.precision;
+    if (dateA.timestamp !== dateB.timestamp) return dateB.timestamp - dateA.timestamp;
+
+    const editorialDifference = Number(a.dataset.editorialOrder || 99)
+      - Number(b.dataset.editorialOrder || 99);
+    return editorialDifference || sourceOrder.get(a) - sourceOrder.get(b);
+  });
+
+  certificateCards.forEach((card) => certificateGallery.querySelector("[data-certificate-grid]").append(card));
+
   let activeFilter = "all";
   let expanded = false;
   let openIndex = 0;
