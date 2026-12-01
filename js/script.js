@@ -94,6 +94,89 @@ if ("IntersectionObserver" in window) {
   });
 }
 
+const getContactFieldError = (field) => {
+  const value = field.value.trim();
+  if (field.required && !value) {
+    return "Please enter " + field.dataset.validationLabel + ".";
+  }
+  if (field.type === "email" && value && field.validity.typeMismatch) {
+    return "Enter a valid email address, such as you@example.com.";
+  }
+  if (field.maxLength > 0 && field.value.length > field.maxLength) {
+    return "Keep this field within " + field.maxLength + " characters.";
+  }
+  return "";
+};
+
+const buildContactMailto = ({ name, email, subject, message }, recipient) => {
+  const body = [
+    "Hello,",
+    "",
+    message.trim(),
+    "",
+    "Regards,",
+    name.trim(),
+    "",
+    "Contact email: " + email.trim(),
+  ].join("\n");
+
+  return "mailto:" + recipient + "?subject=" + encodeURIComponent(subject.trim()) + "&body=" + encodeURIComponent(body);
+};
+
+const contactForm = document.querySelector("[data-contact-form]");
+
+if (contactForm) {
+  const contactFields = [...contactForm.querySelectorAll("[required]")];
+  const messageField = contactForm.querySelector("#contact-message");
+  const characterCount = contactForm.querySelector("#contact-message-count");
+  const formFeedback = contactForm.querySelector("[data-contact-feedback]");
+  const recipient = "ariffafzan07@gmail.com";
+
+  const updateContactField = (field) => {
+    field.setCustomValidity("");
+    const error = getContactFieldError(field);
+    field.setCustomValidity(error);
+    field.toggleAttribute("aria-invalid", Boolean(error));
+    const errorId = field.getAttribute("aria-describedby").split(" ")[0];
+    const errorMessage = document.getElementById(errorId);
+    if (errorMessage) errorMessage.textContent = error;
+    return error;
+  };
+
+  const updateMessageCount = () => {
+    characterCount.value = messageField.value.length + " / " + messageField.maxLength;
+    characterCount.textContent = characterCount.value;
+  };
+
+  contactFields.forEach((field) => {
+    field.addEventListener("input", () => {
+      updateContactField(field);
+      formFeedback.textContent = "";
+    });
+  });
+
+  messageField.addEventListener("input", updateMessageCount);
+  updateMessageCount();
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const emailField = contactForm.querySelector("#contact-sender-email");
+    emailField.value = emailField.value.trim();
+    const errors = contactFields.map((field) => updateContactField(field));
+    const firstInvalidField = contactFields.find((field, index) => errors[index] || !field.checkValidity());
+
+    if (firstInvalidField) {
+      formFeedback.textContent = "Please review the highlighted fields before continuing.";
+      firstInvalidField.focus();
+      firstInvalidField.reportValidity();
+      return;
+    }
+
+    const values = Object.fromEntries(new FormData(contactForm).entries());
+    window.location.href = buildContactMailto(values, recipient);
+  });
+}
+
 const secondaryProjectGrid = document.querySelector(".projects-grid");
 
 if (secondaryProjectGrid) {
