@@ -94,6 +94,22 @@ if ("IntersectionObserver" in window) {
   });
 }
 
+const secondaryProjectGrid = document.querySelector(".projects-grid");
+
+if (secondaryProjectGrid) {
+  const projectDetails = [...secondaryProjectGrid.querySelectorAll(".project-details")];
+  const updateProjectGridAlignment = () => {
+    secondaryProjectGrid.classList.toggle(
+      "has-open-details",
+      projectDetails.some((details) => details.open),
+    );
+  };
+
+  projectDetails.forEach((details) => {
+    details.addEventListener("toggle", updateProjectGridAlignment);
+  });
+  updateProjectGridAlignment();
+}
 
 const certificateGallery = document.querySelector("[data-certificate-gallery]");
 
