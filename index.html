@@ -806,7 +806,7 @@
           </nav>
         </div>
 
-        <form class="contact-form" data-contact-form novalidate aria-labelledby="contact-form-title">
+        <form class="contact-form" data-contact-form data-formspree-endpoint="https://formspree.io/f/xyejgvpa" novalidate aria-labelledby="contact-form-title">
           <h3 id="contact-form-title">Send me a message</h3>
           <div class="contact-form-pair">
             <div class="contact-field">
@@ -831,10 +831,11 @@
             <div class="contact-message-meta"><small class="contact-field-error" id="contact-message-error"></small><output id="contact-message-count" for="contact-message" aria-live="polite">0 / 3000</output></div>
           </div>
           <div class="contact-form-submit">
-            <p>Submitting opens your email application with this message ready to send. If no email app opens, use the <a href="#contact-email">Email card</a>.</p>
-            <button class="contact-submit-button" type="submit" disabled>Continue in email app <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+            <p data-form-disclosure>Formspree processes your contact details to deliver this message. You can also contact me directly using the <a href="#contact-email">Email card</a>.</p>
+            <button class="contact-submit-button" type="submit" disabled><span data-submit-label>Send Message</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
           </div>
-          <noscript><p class="contact-noscript">The message form needs JavaScript and is disabled without it. Please contact me directly at <a href="mailto:ariffafzan07@gmail.com">ariffafzan07@gmail.com</a>.</p></noscript>
+          <div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <noscript><p class="contact-noscript">This form requires JavaScript and is not active without it. Please email me directly at <a href="mailto:ariffafzan07@gmail.com">ariffafzan07@gmail.com</a>.</p></noscript>
           <p class="contact-form-feedback" data-contact-feedback role="status" aria-live="polite"></p>
         </form>
       </div>

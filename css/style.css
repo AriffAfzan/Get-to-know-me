@@ -2245,7 +2245,6 @@ h1 span,
   .certificate-dialog { animation:none !important; }
 }
 
-
 /* Achievements & Certifications gallery */
 
 .achievement-heading-row { display:flex; align-items:end; justify-content:space-between; gap:2rem; }
@@ -2340,4 +2339,263 @@ body.certificate-dialog-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .certificate-card, .certificate-image-frame img, .certificate-enlarge, .certificate-toggle, .certificate-toggle svg, .certificate-filter { transition: none; }
   .certificate-dialog { animation: none !important; }
+}
+
+/* Mobile readability refinements and certificate loading feedback */
+.certificate-image-frame::before {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 0;
+  color: var(--color-text-muted);
+  content: none;
+  font-size: 0.72rem;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.certificate-image-frame.is-image-loading::before {
+  content: "Loading certificate…";
+}
+
+.certificate-image-frame.is-image-loaded::before {
+  content: none;
+}
+
+.certificate-image-frame.is-image-error::before {
+  content: "Certificate preview unavailable";
+}
+
+.contact-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.contact-honeypot input {
+  position: absolute;
+  left: -10000px;
+}
+
+.contact-form-feedback.is-success {
+  color: var(--color-lime-deep);
+}
+
+@media (max-width: 46rem) {
+  .header-inner {
+    min-height: 3.65rem;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .site-nav {
+    max-height: 24rem;
+    opacity: 1;
+    overflow: hidden;
+    transform: translateY(0);
+    transition: max-height 240ms ease-in-out, opacity 180ms ease-in-out, transform 240ms ease-in-out, visibility 240ms ease-in-out;
+    visibility: visible;
+  }
+
+  .navigation-ready .site-nav:not(.is-open) {
+    display: flex;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-0.35rem);
+    visibility: hidden;
+  }
+
+  .nav-list {
+    gap: 0.2rem;
+    padding-block: 0.55rem 0.75rem;
+  }
+
+  .nav-list a:not(.nav-cta) {
+    min-height: 3rem;
+    padding-inline: 0.6rem;
+  }
+
+  .hero-info-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-info-strip article {
+    padding: 0.9rem 1rem;
+  }
+
+  .hero-info-strip article + article {
+    border-left: 0;
+  }
+
+  .hero-info-strip article:nth-child(2) {
+    border-left: 1px solid var(--color-border);
+  }
+
+  .hero-info-strip article:nth-child(3) {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .about-lead {
+    max-width: none;
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .interest-panel {
+    padding: 1.15rem;
+  }
+
+  .education-card {
+    padding: 1rem;
+  }
+
+  .institution-heading {
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .institution-logo {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .institution-logo-kvks {
+    width: 7.2rem;
+    height: 3.6rem;
+  }
+
+  .education-campus-kvks {
+    float: none;
+    width: min(100%, 28rem);
+    margin: 1rem 0;
+  }
+
+  .education-campus-secondary {
+    width: min(100%, 18rem);
+    justify-self: center;
+  }
+
+  .qualification-entry {
+    grid-template-columns: 1.35rem minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .qualification-marker {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .qualification-entry:not(:last-child)::before {
+    top: 1.35rem;
+    left: 0.65rem;
+  }
+
+  .education-results {
+    gap: 0.55rem 0.85rem;
+  }
+
+  .education-results div {
+    min-width: min(7rem, 45%);
+  }
+
+  .qualification-highlights {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .toolkit-featured {
+    padding: 1.1rem;
+    gap: 1.1rem;
+  }
+
+  .featured-technologies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem 0.55rem;
+  }
+
+  .toolkit-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .toolkit-group {
+    padding: 1rem;
+  }
+
+  .toolkit-description {
+    max-width: none;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .technology-list {
+    gap: 0.65rem 0.8rem;
+  }
+
+  .technology-list li {
+    flex: 1 1 7.2rem;
+    max-width: none;
+  }
+
+  .beyond-software {
+    padding: 1rem;
+  }
+
+  .interest-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0.9rem;
+  }
+
+  .project-card-secondary .project-body {
+    padding: 1.1rem;
+  }
+
+  .project-details > summary {
+    min-height: 3rem;
+  }
+
+  .certificate-image-frame {
+    flex-basis: 14rem;
+  }
+}
+
+@media (max-width: 28rem) {
+  .hero-info-strip article {
+    padding: 0.8rem;
+  }
+
+  .hero-info-strip .info-value {
+    font-size: 0.9rem;
+  }
+
+  .interest-areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .technology-list li {
+    flex-basis: 8rem;
+  }
+
+  .qualification-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .qualification-details div:nth-child(3) {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    transition: none;
+  }
 }

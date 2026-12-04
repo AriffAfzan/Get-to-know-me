@@ -110,21 +110,6 @@ const getContactFieldError = (field) => {
   return "";
 };
 
-const buildContactMailto = ({ name, email, subject, message }, recipient) => {
-  const body = [
-    "Hello,",
-    "",
-    message.trim(),
-    "",
-    "Regards,",
-    name.trim(),
-    "",
-    "Contact email: " + email.trim(),
-  ].join("\n");
-
-  return "mailto:" + recipient + "?subject=" + encodeURIComponent(subject.trim()) + "&body=" + encodeURIComponent(body);
-};
-
 const contactForm = document.querySelector("[data-contact-form]");
 
 if (contactForm) {
@@ -132,7 +117,10 @@ if (contactForm) {
   const messageField = contactForm.querySelector("#contact-message");
   const characterCount = contactForm.querySelector("#contact-message-count");
   const formFeedback = contactForm.querySelector("[data-contact-feedback]");
-  const recipient = "ariffafzan07@gmail.com";
+  const submitButton = contactForm.querySelector(".contact-submit-button");
+  const submitLabel = contactForm.querySelector("[data-submit-label]");
+  const endpoint = contactForm.dataset.formspreeEndpoint.trim();
+  const isConfiguredEndpoint = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint);
 
   const updateContactField = (field) => {
     field.setCustomValidity("");
@@ -160,26 +148,72 @@ if (contactForm) {
   messageField.addEventListener("input", updateMessageCount);
   updateMessageCount();
 
-  contactForm.addEventListener("submit", (event) => {
+  if (isConfiguredEndpoint && submitButton && submitLabel) {
+    submitLabel.textContent = "Send Message";
+  }
+
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const emailField = contactForm.querySelector("#contact-sender-email");
-    emailField.value = emailField.value.trim();
+    if (!isConfiguredEndpoint || !submitButton || submitButton.disabled) return;
+
+    contactForm.querySelectorAll("[required]").forEach((field) => {
+      field.value = field.value.trim();
+    });
     const errors = contactFields.map((field) => updateContactField(field));
     const firstInvalidField = contactFields.find((field, index) => errors[index] || !field.checkValidity());
 
     if (firstInvalidField) {
-      formFeedback.textContent = "Please review the highlighted fields before continuing.";
+      formFeedback.classList.remove("is-success");
+      formFeedback.textContent = "Please review the highlighted fields before sending.";
       firstInvalidField.focus();
       firstInvalidField.reportValidity();
       return;
     }
 
-    const values = Object.fromEntries(new FormData(contactForm).entries());
-    window.location.href = buildContactMailto(values, recipient);
+    formFeedback.classList.remove("is-success");
+    formFeedback.textContent = "Sending your message…";
+    submitButton.disabled = true;
+    submitButton.setAttribute("aria-busy", "true");
+    submitLabel.textContent = "Sending…";
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(contactForm),
+      });
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || result?.ok !== true) {
+        const providerMessage = result?.errors?.map((item) => item.message).filter(Boolean).join(" ");
+        throw new Error(providerMessage || "The form service could not accept this message.");
+      }
+
+      formFeedback.classList.add("is-success");
+      formFeedback.textContent = "Your message was accepted by the form service. Thank you for getting in touch.";
+      contactForm.reset();
+      contactFields.forEach((field) => {
+        field.setCustomValidity("");
+        field.removeAttribute("aria-invalid");
+        const errorId = field.getAttribute("aria-describedby").split(" ")[0];
+        const errorMessage = document.getElementById(errorId);
+        if (errorMessage) errorMessage.textContent = "";
+      });
+      updateMessageCount();
+    } catch (error) {
+      formFeedback.textContent = error instanceof TypeError
+        ? "A network problem prevented submission. Your message is still here; please try again or use the Email card."
+        : (error.message + " Your message is still here; please try again or use the Email card.");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.removeAttribute("aria-busy");
+      submitLabel.textContent = "Send Message";
+    }
   });
 
-  const submitButton = contactForm.querySelector(".contact-submit-button");
-  if (submitButton) submitButton.disabled = false;
+  if (isConfiguredEndpoint && submitButton && submitLabel) {
+    submitButton.disabled = false;
+  }
 }
 
 const secondaryProjectGrid = document.querySelector(".projects-grid");
@@ -223,6 +257,23 @@ if (certificateGallery) {
   const nextButton = dialog.querySelector("[data-dialog-next]");
   const closeButton = dialog.querySelector("[data-dialog-close]");
   const initialLimit = 6;
+
+  certificateCards.forEach((card) => {
+    const image = card.querySelector(".certificate-image-frame img");
+    const frame = image?.closest(".certificate-image-frame");
+    if (!image || !frame) return;
+
+    const setImageState = () => {
+      const loaded = image.naturalWidth > 0;
+      frame.classList.toggle("is-image-loading", !image.complete);
+      frame.classList.toggle("is-image-loaded", loaded);
+      frame.classList.toggle("is-image-error", image.complete && !loaded);
+    };
+
+    image.addEventListener("load", setImageState, { once: true });
+    image.addEventListener("error", setImageState, { once: true });
+    setImageState();
+  });
 
   let activeFilter = "all";
   let expanded = false;
