@@ -54,8 +54,8 @@ This is my personal student portfolio, representing me as a Diploma in Computing
 
 ## Privacy
 
-- The GitHub repository is public.
-- Original certificates must remain outside the repository.
-- Only reviewed and redacted certificates may be placed in assets/certificates/public/.
-- Never publish identification numbers, certificate serial numbers, sensitive QR codes or private documents.
-- Check images for visible sensitive information before publication.
+- Keep original certificates and supporting documents outside the repository.
+- Existing public certificate images explicitly approved by the portfolio owner may remain unchanged and public. This exception applies only to those approved images; it does not approve future certificate additions.
+- Before adding any certificate image, review it for sensitive information and report concerns to the portfolio owner. Do not publish it until the owner explicitly approves that specific addition and any requested handling.
+- Do not modify, redact, crop, or otherwise alter certificate images without the owner's explicit approval. Do not publish certificates or supporting files without explicit approval.
+- Preserve original private documents and supporting files; never add them to the public repository.
