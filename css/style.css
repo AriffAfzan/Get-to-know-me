@@ -1879,6 +1879,7 @@ h1 span,
 .contact-link-card:focus-visible { outline:3px solid var(--color-lime-deep); outline-offset:3px; }
 .copy-email-button { display:inline-flex; min-height:2.75rem; align-items:center; justify-content:center; gap:.35rem; padding:.55rem .65rem; border:1px solid var(--color-border); border-radius:var(--radius-small); background:var(--color-surface); color:var(--color-ink); box-shadow:var(--shadow-sm); font:inherit; font-size:.75rem; font-weight:650; white-space:nowrap; cursor:pointer; transition:border-color 200ms var(--motion-easing),color 200ms var(--motion-easing),background-color 200ms var(--motion-easing); }
 .copy-email-button[hidden] { display:none !important; }
+.copy-email-button [hidden] { display:none !important; }
 .copy-email-button:focus-visible { outline:3px solid var(--color-lime-deep); outline-offset:3px; }
 .copy-email-button .icon { width:1rem; height:1rem; }
 .copy-email-button-icon { width:2.75rem; padding:.45rem; }

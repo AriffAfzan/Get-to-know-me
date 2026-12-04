@@ -7,6 +7,11 @@ copyEmailButtons.forEach((button) => {
   const successIcon = button.querySelector("[data-copy-success-icon]");
   let feedbackTimer;
 
+  const setCopyIconState = (copied) => {
+    copyIcon?.toggleAttribute("hidden", copied);
+    successIcon?.toggleAttribute("hidden", !copied);
+  };
+
   const copyText = async (value) => {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(value);
@@ -27,19 +32,21 @@ copyEmailButtons.forEach((button) => {
 
   button.addEventListener("click", async () => {
     clearTimeout(feedbackTimer);
+    setCopyIconState(false);
+    button.setAttribute("aria-label", "Copy email address");
     try {
       await copyText(button.dataset.copyEmail);
       if (feedback) feedback.textContent = "Email copied";
-      if (copyIcon) copyIcon.hidden = true;
-      if (successIcon) successIcon.hidden = false;
+      setCopyIconState(true);
       button.setAttribute("aria-label", "Email address copied");
       feedbackTimer = window.setTimeout(() => {
         if (feedback) feedback.textContent = "";
-        if (copyIcon) copyIcon.hidden = false;
-        if (successIcon) successIcon.hidden = true;
+        setCopyIconState(false);
         button.setAttribute("aria-label", "Copy email address");
       }, 2000);
     } catch {
+      setCopyIconState(false);
+      button.setAttribute("aria-label", "Copy email address");
       if (feedback) feedback.textContent = "Couldn’t copy automatically. Select the email address to copy it.";
       feedbackTimer = window.setTimeout(() => {
         if (feedback) feedback.textContent = "";
