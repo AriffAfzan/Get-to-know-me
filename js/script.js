@@ -37,6 +37,8 @@ if (menuButton && siteNavigation) {
   window.addEventListener("resize", () => {
     setMenuOpen(false);
   });
+
+  document.documentElement.classList.add("navigation-ready");
 }
 
 const navigationLinks = [...document.querySelectorAll('.site-nav a[href^="#"], .site-brand[href="#home"]')];
@@ -175,6 +177,9 @@ if (contactForm) {
     const values = Object.fromEntries(new FormData(contactForm).entries());
     window.location.href = buildContactMailto(values, recipient);
   });
+
+  const submitButton = contactForm.querySelector(".contact-submit-button");
+  if (submitButton) submitButton.disabled = false;
 }
 
 const secondaryProjectGrid = document.querySelector(".projects-grid");
