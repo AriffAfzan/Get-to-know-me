@@ -1,4 +1,54 @@
 document.documentElement.classList.add("js-enabled");
+const copyEmailButtons = document.querySelectorAll("[data-copy-email]");
+
+copyEmailButtons.forEach((button) => {
+  const feedback = button.closest(".hero-email-row, .contact-email-row")?.querySelector("[data-copy-feedback]");
+  const copyIcon = button.querySelector("[data-copy-icon]");
+  const successIcon = button.querySelector("[data-copy-success-icon]");
+  let feedbackTimer;
+
+  const copyText = async (value) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      return;
+    }
+
+    const temporaryField = document.createElement("textarea");
+    temporaryField.value = value;
+    temporaryField.setAttribute("readonly", "");
+    temporaryField.style.position = "fixed";
+    temporaryField.style.opacity = "0";
+    document.body.append(temporaryField);
+    temporaryField.select();
+    const copied = document.execCommand("copy");
+    temporaryField.remove();
+    if (!copied) throw new Error("Clipboard copy was not available.");
+  };
+
+  button.addEventListener("click", async () => {
+    clearTimeout(feedbackTimer);
+    try {
+      await copyText(button.dataset.copyEmail);
+      if (feedback) feedback.textContent = "Email copied";
+      if (copyIcon) copyIcon.hidden = true;
+      if (successIcon) successIcon.hidden = false;
+      button.setAttribute("aria-label", "Email address copied");
+      feedbackTimer = window.setTimeout(() => {
+        if (feedback) feedback.textContent = "";
+        if (copyIcon) copyIcon.hidden = false;
+        if (successIcon) successIcon.hidden = true;
+        button.setAttribute("aria-label", "Copy email address");
+      }, 2000);
+    } catch {
+      if (feedback) feedback.textContent = "Couldn’t copy automatically. Select the email address to copy it.";
+      feedbackTimer = window.setTimeout(() => {
+        if (feedback) feedback.textContent = "";
+      }, 4000);
+    }
+  });
+
+  button.hidden = false;
+});
 
 const menuButton = document.querySelector(".nav-toggle");
 const siteNavigation = document.querySelector(".site-nav");
