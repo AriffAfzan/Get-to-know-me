@@ -1887,6 +1887,12 @@ h1 span,
 .contact-copy-email { min-height:4.15rem; }
 .copy-email-feedback { position:absolute; z-index:5; right:0; bottom:calc(100% + .45rem); width:max-content; max-width:min(16rem,calc(100vw - 2rem)); padding:.45rem .65rem; border:1px solid var(--color-border); border-radius:var(--radius-small); background:var(--color-ink); color:var(--color-surface); box-shadow:var(--shadow-sm); font-size:.75rem; line-height:1.4; overflow-wrap:anywhere; pointer-events:none; }
 .copy-email-feedback:empty { display:none; }
+@media (max-width: 58rem) {
+  .contact-copy-feedback { bottom:calc(100% + .05rem); }
+}
+@media (max-width: 46rem) {
+  .hero-email-row .copy-email-feedback { top:50%; right:auto; bottom:auto; left:calc(100% + .5rem); transform:translateY(-50%); }
+}
 .contact-link-icon { display:grid; width:2.35rem; height:2.35rem; flex:0 0 auto; place-items:center; border-radius:.65rem; background:var(--color-surface-soft); }
 .contact-link-icon svg { width:1.1rem; height:1.1rem; fill:none; stroke:var(--color-lime-deep); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .contact-link-icon img { display:block; width:1.2rem; height:1.2rem; object-fit:contain; }
