@@ -1877,6 +1877,7 @@ h1 span,
 .contact-email-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:stretch; gap:.4rem; }
 .contact-link-card { display:flex; min-width:0; min-height:4.15rem; align-items:center; gap:.75rem; padding:.6rem .75rem; border:1px solid var(--color-border); border-radius:var(--radius-small); background:var(--color-surface); color:var(--color-ink); box-shadow:var(--shadow-sm); transition:transform 220ms var(--motion-easing),border-color 220ms var(--motion-easing),box-shadow 220ms var(--motion-easing); }
 .contact-link-card:focus-visible { outline:3px solid var(--color-lime-deep); outline-offset:3px; }
+.copy-email-control { position:relative; display:inline-flex; flex:0 0 auto; align-items:center; }
 .copy-email-button { display:inline-flex; min-height:2.75rem; align-items:center; justify-content:center; gap:.35rem; padding:.55rem .65rem; border:1px solid var(--color-border); border-radius:var(--radius-small); background:var(--color-surface); color:var(--color-ink); box-shadow:var(--shadow-sm); font:inherit; font-size:.75rem; font-weight:650; white-space:nowrap; cursor:pointer; transition:border-color 200ms var(--motion-easing),color 200ms var(--motion-easing),background-color 200ms var(--motion-easing); }
 .copy-email-button[hidden] { display:none !important; }
 .copy-email-button [hidden] { display:none !important; }
@@ -1884,9 +1885,8 @@ h1 span,
 .copy-email-button .icon { width:1rem; height:1rem; }
 .copy-email-button-icon { width:2.75rem; padding:.45rem; }
 .contact-copy-email { min-height:4.15rem; }
-.copy-email-feedback { flex-basis:100%; color:var(--color-lime-deep); font-size:.75rem; line-height:1.4; }
+.copy-email-feedback { position:absolute; z-index:5; right:0; bottom:calc(100% + .45rem); width:max-content; max-width:min(16rem,calc(100vw - 2rem)); padding:.45rem .65rem; border:1px solid var(--color-border); border-radius:var(--radius-small); background:var(--color-ink); color:var(--color-surface); box-shadow:var(--shadow-sm); font-size:.75rem; line-height:1.4; overflow-wrap:anywhere; pointer-events:none; }
 .copy-email-feedback:empty { display:none; }
-.contact-copy-feedback { grid-column:1 / -1; }
 .contact-link-icon { display:grid; width:2.35rem; height:2.35rem; flex:0 0 auto; place-items:center; border-radius:.65rem; background:var(--color-surface-soft); }
 .contact-link-icon svg { width:1.1rem; height:1.1rem; fill:none; stroke:var(--color-lime-deep); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .contact-link-icon img { display:block; width:1.2rem; height:1.2rem; object-fit:contain; }
